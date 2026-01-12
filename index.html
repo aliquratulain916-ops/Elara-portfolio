@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindful Muse — RAG-Based AI Chatbot | Portfolio</title>
+<style>
+/* Professional academic styling */
+:root{--max-w:900px;--muted:#555;--border:#e9eef2;--panel:#fff}
+html,body{height:100%;}
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background:#f6f7f9; color:#111; margin:0; line-height:1.6; }
+.container { max-width:var(--max-w); margin:0 auto; padding:40px; }
+/* Top navigation */
+.top-nav{ display:flex; justify-content:flex-end; gap:12px; margin-bottom:16px; }
+.top-nav a{ color:#0b6e6f; text-decoration:none; padding:8px 12px; border-radius:6px; border:1px solid transparent; font-weight:600; }
+.top-nav a.button{ background:#0b6e6f; color:#fff; }
+.header { text-align:center; padding:28px 0; }
+.hero { background:var(--panel); border:1px solid var(--border); padding:30px; border-radius:8px; box-shadow:0 1px 2px rgba(16,24,40,0.04); }
+.hero h1 { margin:0; font-size:28px; font-weight:700; }
+.hero p.subtitle { margin:8px 0 0; color:var(--muted); font-weight:600; }
+.hero p.description{ margin-top:12px; color:var(--muted); }
+.section { margin-top:28px; background:var(--panel); border:1px solid var(--border); padding:22px; border-radius:8px; }
+.section h2{ margin-top:0; }
+.features { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; list-style:none; padding:0; margin:0; }
+.features li { background:#fbfdfe; padding:14px; border-radius:6px; border:1px solid #eef4f7; }
+.stack pre { background:#f3f4f6; padding:12px; border-radius:6px; overflow:auto; white-space:pre-wrap; }
+.live-demo { display:flex; gap:12px; align-items:center; margin-top:8px; }
+.live-demo a.button { display:inline-block; background:#0b6e6f; color:#fff; padding:10px 16px; text-decoration:none; border-radius:6px; font-weight:600; }
+/* Modal demo styles */
+#demo-modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(4,8,14,0.6); opacity:0; pointer-events:none; transition:opacity .18s ease; z-index:2000; }
+#demo-modal.open{ opacity:1; pointer-events:auto; }
+#demo-modal .dialog{ width:90%; max-width:980px; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 10px 30px rgba(10,20,40,0.2); }
+#demo-modal .header{ display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #eef3f6; }
+#demo-modal .header h3{ margin:0; font-size:1rem; }
+#demo-modal iframe{ width:100%; height:520px; border:0; display:block; }
+#demo-modal .close{ background:transparent; border:0; font-size:1rem; cursor:pointer; color:#333; }
+.footer { margin-top:40px; text-align:center; color:#666; font-size:0.9rem; padding-bottom:20px; }
+@media (max-width:600px){ .container{padding:20px;} .hero h1{font-size:22px;} #demo-modal iframe{ height:420px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="top-nav" aria-label="Primary">
+    <a class="button open-demo" href="http://localhost:8000/index.html#live-demo" data-url="http://localhost:8000/index.html#live-demo">Live Demo</a>
+    <a href="#project-overview">Overview</a>
+    <a href="#key-features">Features</a>
+    <a href="#developer">Developer</a>
+  </nav>
+
+  <header class="header">
+    <div class="hero" role="banner" aria-labelledby="project-title">
+      <h1 id="project-title">Mindful Muse</h1>
+      <p class="subtitle">RAG-Based AI Chatbot</p>
+      <p class="description">A Retrieval-Augmented Generation (RAG) chatbot that retrieves relevant information from a curated knowledge base before generating contextually accurate and evidence-aligned responses.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="project-overview">
+      <h2>Project Overview</h2>
+      <p>Mindful Muse is an RAG (Retrieval-Augmented Generation) based chatbot developed to combine retrieval of domain knowledge with generative response capabilities. It retrieves relevant passages from a structured knowledge base to provide grounded, context-aware responses that reference source material when appropriate.</p>
+    </section>
+
+    <section class="section" id="problem-statement">
+      <h2>Problem Statement</h2>
+      <p>Conventional chatbots often rely solely on generative models trained on general data, which can produce responses that are plausible but factually incorrect or lacking in domain specificity. This project addresses those limitations by integrating retrieval mechanisms that provide up-to-date, sourceable context to the generative model.</p>
+    </section>
+
+    <section class="section" id="purpose">
+      <h2>Purpose of the Chatbot</h2>
+      <p>The academic objective of Mindful Muse is to demonstrate the effectiveness of RAG architectures for improving factual accuracy and contextual relevance in conversational agents. Practically, it serves as a prototype for mental wellbeing support tools that provide evidence-informed guidance while clarifying limitations and recommending professional care where necessary.</p>
+    </section>
+
+    <section class="section" id="key-features">
+      <h2>Key Features</h2>
+      <ul class="features">
+        <li><strong>Retrieval-augmented responses</strong>: Retrieves relevant passages from a curated knowledge base prior to generation.</li>
+        <li><strong>Context-aware dialogue</strong>: Maintains conversation context across turns for coherent interactions.</li>
+        <li><strong>Source referencing</strong>: Returns citations or extracts to support generated answers.</li>
+        <li><strong>Safety &amp; privacy considerations</strong>: Implements safeguards and data handling practices appropriate for sensitive topics.</li>
+        <li><strong>Modular architecture</strong>: Clear separation of retrieval, ranking, and generation components.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="how-it-helps">
+      <h2>How It Helps Users</h2>
+      <p>Mindful Muse assists users by providing reliable, contextually relevant information, reducing the likelihood of misinformation and offering clear guidance derived from its knowledge base. It is intended as a supportive informational resource and not a substitute for professional medical or therapeutic care.</p>
+    </section>
+
+    <section class="section stack" id="technology-stack">
+      <h2>Technology Stack</h2>
+      <p>The principal technologies used in this project are listed below.</p>
+      <pre>
+Frontend: HTML5, CSS3, JavaScript (vanilla or framework-agnostic)
+Backend: Node.js / Express (or equivalent)
+AI Model: Transformer-based language model with retrieval augmentation (RAG)
+Retrieval: Vector store (e.g., FAISS, Weaviate) and dense retrieval embeddings
+Deployment: Docker, cloud hosting (e.g., AWS, Azure, or similar)
+      </pre>
+    </section>
+
+    <section class="section" id="live-demo">
+      <h2>Live Demo</h2>
+      <p>Access the running chatbot interface for an interactive demonstration.</p>
+      <div class="live-demo">
+        <a class="button" href="http://localhost:8000/index.html#live-demo" target="_blank" rel="noopener">Live Demo</a>
+        <p style="margin:0;color:#555;">If the demo is hosted locally, ensure the chatbot server is running at the specified address.</p>
+      </div>
+
+      <!-- Optional iframe: set src to the actual chatbot URL when available -->
+      <!-- <div style="margin-top:16px;"><iframe src="http://localhost:8000/chatbot" width="100%" height="420" style="border:1px solid #e6edf0;border-radius:6px;"></iframe></div> -->
+    </section>
+
+    <section class="section" id="developer">
+      <h2>Developer</h2>
+      <p><strong>Name:</strong> Quratulain Ali</p>
+      <p><strong>Degree:</strong> BS Computer Science</p>
+      <p><strong>Project type:</strong> Academic / CCP Coursework</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© Quratulain Ali — Mindful Muse. Last updated: January 12, 2026.</p>
+  </footer>
+</div>
+
+<!-- Modal Live Demo -->
+<div id="demo-modal" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+    <div class="header">
+      <h3 id="demo-title">Live Demo — Mindful Muse</h3>
+      <div>
+        <a class="button" id="open-new" href="http://localhost:8000/index.html#live-demo" target="_blank" rel="noopener">Open in new tab</a>
+        <button class="close" aria-label="Close demo">✕</button>
+      </div>
+    </div>
+    <iframe id="demo-iframe" src="about:blank" title="Live demo preview"></iframe>
+  </div>
+</div>
+
+<script>
+// Modal demo behaviour
+(function(){
+  const modal = document.getElementById('demo-modal');
+  const iframe = document.getElementById('demo-iframe');
+  const closeBtn = modal.querySelector('.close');
+  document.addEventListener('click', function(e){
+    const t = e.target;
+    if(t.classList && t.classList.contains('open-demo')){
+      e.preventDefault();
+      const url = t.dataset.url || t.href;
+      iframe.src = url;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    if(t === closeBtn || t.closest('.close')){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      iframe.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+    // click on overlay to close
+    if(t.id === 'demo-modal'){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      iframe.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); iframe.src = 'about:blank'; document.body.style.overflow = ''; } });
+})();
+</script>
+
+</body>
+</html>
